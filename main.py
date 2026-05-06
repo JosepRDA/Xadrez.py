@@ -37,9 +37,13 @@ while True:
             print("Movimento invalido, tente novamente")
             input("Pressione enter para continuar...")
     except KeyboardInterrupt:
-        print("\n\n\nCtrl + C detectado")
-        print("Finalizando jogo")
-        break
+        res = input("\n\nDeseja finalizar o jogo?[S/N] ")
+        if res == "S" or res == "s":
+            print("Finalizando jogo.")
+            input("Pressione enter para fechar...")
+            break
+        else:
+            print("Ok. continuando.")
     except KeyError:
         print("Essa posicao nao existe")
         input("Pressione enter para continuar...")
