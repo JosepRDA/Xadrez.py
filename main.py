@@ -1,0 +1,46 @@
+from tabuleiro import *
+from jogada import *
+
+# minusculo: preto; maiusculo: branco; .: vazio
+tabul = [
+    ["r","n","b","q","k","b","n","r"],
+    ["p","p","p","p","p","p","p","p"],
+    [".",".",".",".",".",".",".","."],
+    [".",".",".",".",".",".",".","."],
+    [".",".",".",".",".",".",".","."],
+    [".",".",".",".",".",".",".","."],
+    ["P","P","P","P","P","P","P","P"],
+    ["R","N","B","Q","K","B","N","R"],
+]
+
+estado = {
+    "tabuleiro": tabul,
+    "turno": "branco",
+    "ultimo_movimento": None, # necessario para implementar en passant, roque, etc.
+    "en_passant_alvo": None,
+    "pontuacao_branco": 0,
+    "pontuacao_preto": 0,
+}
+
+# loop principal
+while True:
+    try:
+        limpar_tela()
+        print_tabuleiro(estado)
+        print(f"turno: {estado['turno']}")
+
+        jogada = input("Jogada: ")
+        l1, c1, l2, c2 = ler_jogada(jogada)
+        if eh_movimento_valido(estado, l1, c1, l2, c2):
+            fazer_movimento(estado, l1, c1, l2, c2)
+        else:
+            print("Movimento invalido, tente novamente")
+            input("Pressione enter para continuar...")
+    except KeyboardInterrupt:
+        print("\n\n\nCtrl + C detectado")
+        print("Finalizando jogo")
+        break
+    except KeyError:
+        print("Essa posicao nao existe")
+        input("Pressione enter para continuar...")
+        continue
