@@ -55,7 +55,7 @@ def print_tabuleiro(estado: dict):
         "K": "♔", "k": "♚",
     }
 
-    print("   a  b  c  d  e  f  g  h")
+    print("    a  b  c  d  e  f  g  h")
 
     for i, linha in enumerate(tabuleiro):
         print(8 - i, end="  ")
@@ -83,4 +83,4 @@ def print_tabuleiro(estado: dict):
 
         print(f" {8 - i}")
 
-    print("   a  b  c  d  e  f  g  h")
+    print("    a  b  c  d  e  f  g  h")
