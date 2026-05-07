@@ -1,4 +1,3 @@
-
 def ler_jogada(jogada: str):
     dict_linhas = {'a':0,'b':1,'c':2,'d':3,'e':4,'f':5,'g':6,'h':7}
     comeco, fim = jogada.split()
@@ -9,9 +8,6 @@ def ler_jogada(jogada: str):
     c2 = dict_linhas[fim[0]]
 
     return l1, c1, l2, c2
-
-def proximo_turno(turno: str):
-    return "preto" if turno == "branco" else "branco"
 
 def movimento_peao(estado, l1, c1, l2, c2):
     tabuleiro = estado["tabuleiro"]
@@ -24,7 +20,7 @@ def movimento_peao(estado, l1, c1, l2, c2):
         if l2 == l1 + direcao and destino == ".":
             return True
 
-        # movimento de 2 casas (inicial)
+        # movimento de 2 casas
         if l2 == l1 + 2 * direcao:
             if (peca.isupper() and l1 == 6) or (peca.islower() and l1 == 1):
                 if tabuleiro[l1 + direcao][c1] == "." and destino == ".":
@@ -38,14 +34,49 @@ def movimento_peao(estado, l1, c1, l2, c2):
             if peca.islower() and destino.isupper():
                 return True
 
+    # en passant
+    if abs(c2 - c1) == 1 and l2 == l1 + direcao:
+        if destino == ".":
+            if estado["en_passant_alvo"] == (l2, c2):
+                return True
+
     return False
+
+# falta implementar isso tudo
+def movimento_cavalo(estado, l1, c1, l2, c2):
+    pass
+
+def movimento_bispo(estado, l1, c1, l2, c2):
+    pass
+
+def movimento_torre(estado, l1, c1, l2, c2):
+    pass
+
+def movimento_rei(estado, l1, c1, l2, c2):
+    pass
+
+def movimento_rainha(estado, l1, c1, l2, c2):
+    pass
 
 def fazer_movimento(estado, l1, c1, l2, c2):
     tabul = estado["tabuleiro"]
     peca = tabul[l1][c1]
-    
+    direcao = -1 if peca.isupper() else 1
+
+    # en passant
+    if peca.lower() == "p":
+        if c1 != c2 and tabul[l2][c2] == ".":
+            tabul[l1][c2] = "."
+
     tabul[l2][c2] = peca 
     tabul[l1][c1] = "."
+
+    # promocao do peao (mecanica basicassa)
+    if peca == "P" and l2 == 0:
+        tabul[l2][c2] = "Q"
+
+    if peca == "p" and l2 == 7:
+        tabul[l2][c2] = "q"
 
     estado["ultimo_movimento"] = {
         "peca": peca,
@@ -53,4 +84,10 @@ def fazer_movimento(estado, l1, c1, l2, c2):
         "para": (l2, c2)
     }
 
+    estado["en_passant_alvo"] = None # reset do en passant
+
+    # peao moveu 2 casas?
+    if peca.lower() == "p" and abs(l2 - l1) == 2:
+        estado["en_passant_alvo"] = (l1 + direcao, c1)
+    
     estado["turno"] = "preto" if estado["turno"] == "branco" else "branco"
