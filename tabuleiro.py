@@ -31,8 +31,6 @@ def eh_movimento_valido(estado, l1, c1, l2, c2):
 
     return True
 
-def limpar_tela():
-    print("\033[H\033[J", end="")
 
 def print_tabuleiro(estado: dict):
     tabuleiro = estado["tabuleiro"]

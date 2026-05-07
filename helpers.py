@@ -32,3 +32,6 @@ def caminho_livre(tabuleiro, l1, c1, l2, c2):
         atual_c += passo_c
 
     return True
+
+def limpar_tela():
+    print("\033[H\033[J", end="")
