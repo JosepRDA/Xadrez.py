@@ -20,6 +20,10 @@ def eh_movimento_valido(estado, l1, c1, l2, c2):
     match tipo:
         case "p":
             return movimento_peao(estado, l1, c1, l2, c2)
+        case "n":
+            return movimento_cavalo(estado, l1, c1, l2, c2)
+        case "r":
+            return movimento_torre(estado, l1, c1, l2, c2)
         case _:
             print("Movimento ainda nao implementado")
             return False
