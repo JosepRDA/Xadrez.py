@@ -1,3 +1,6 @@
+from helpers import captura_valida
+from helpers import caminho_livre 
+
 def ler_jogada(jogada: str):
     dict_linhas = {'a':0,'b':1,'c':2,'d':3,'e':4,'f':5,'g':6,'h':7}
     comeco, fim = jogada.split()
@@ -44,13 +47,40 @@ def movimento_peao(estado, l1, c1, l2, c2):
 
 # falta implementar isso tudo
 def movimento_cavalo(estado, l1, c1, l2, c2):
-    pass
+    tabuleiro = estado["tabuleiro"]
+
+    peca = tabuleiro[l1][c1]
+    destino = tabuleiro[l2][c2]
+
+    dl = abs(l2 - l1)
+    dc = abs(c2 - c1)
+
+    # movimento em L
+    if (dl, dc) not in [(2, 1), (1, 2)]:
+        return False
+
+    return captura_valida(peca, destino)
+    
 
 def movimento_bispo(estado, l1, c1, l2, c2):
     pass
 
 def movimento_torre(estado, l1, c1, l2, c2):
-    pass
+    tabuleiro = estado["tabuleiro"]
+
+    peca = tabuleiro[l1][c1]
+    destino = tabuleiro[l2][c2]
+
+    mesma_linha = l1 == l2
+    mesma_coluna = c1 == c2
+
+    if not (mesma_linha or mesma_coluna):
+        return False
+
+    if not caminho_livre(tabuleiro, l1, c1, l2, c2):
+        return False
+
+    return captura_valida(peca, destino)
 
 def movimento_rei(estado, l1, c1, l2, c2):
     pass
