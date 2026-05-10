@@ -1,4 +1,7 @@
 from jogada import *
+from helpers import *
+from movimentos import *
+from xeque import movimento_deixa_rei_em_xeque
 
 def eh_movimento_valido(estado, l1, c1, l2, c2):
     tabuleiro = estado["tabuleiro"]
@@ -17,22 +20,29 @@ def eh_movimento_valido(estado, l1, c1, l2, c2):
 
     # dispatcher
     tipo = peca.lower()
+    valido = False
     match tipo:
         case "p":
-            return movimento_peao(estado, l1, c1, l2, c2)
+            valido = movimento_peao(estado, l1, c1, l2, c2)
         case "n":
-            return movimento_cavalo(estado, l1, c1, l2, c2)
+            valido = movimento_cavalo(estado, l1, c1, l2, c2)
         case "r":
-            return movimento_torre(estado, l1, c1, l2, c2)
+            valido = movimento_torre(estado, l1, c1, l2, c2)
         case "b":
-            return movimento_bispo(estado, l1, c1, l2, c2)
+            valido = movimento_bispo(estado, l1, c1, l2, c2)
         case "q":
-            return movimento_rainha(estado, l1, c1, l2, c2)
+            valido = movimento_rainha(estado, l1, c1, l2, c2)
         case "k":
-            return movimento_rei(estado, l1, c1, l2, c2)
+            valido = movimento_rei(estado, l1, c1, l2, c2)
         case _:
             print("Movimento ainda nao implementado")
             return False
+
+    if not valido:
+        return False
+
+    if movimento_deixa_rei_em_xeque(estado, l1, c1, l2, c2):
+        return False
 
     return True
 
