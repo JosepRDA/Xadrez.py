@@ -16,10 +16,16 @@ tabul = [
 estado = {
     "tabuleiro": tabul,
     "turno": "branco",
-    "ultimo_movimento": None, # necessario para implementar en passant, roque, etc.
+    "ultimo_movimento": None, # necessario para implementar en passant
     "en_passant_alvo": None, # o ultimo peao a dar dois passos
     "pontuacao_branco": 0,
     "pontuacao_preto": 0,
+    "roque": {
+        "K": True,
+        "Q": True,
+        "k": True,
+        "q": True,
+    }
 }
 
 # loop principal
