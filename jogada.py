@@ -63,7 +63,22 @@ def movimento_cavalo(estado, l1, c1, l2, c2):
     
 
 def movimento_bispo(estado, l1, c1, l2, c2):
-    pass
+    tabuleiro = estado["tabuleiro"]
+
+    peca = tabuleiro[l1][c1]
+    destino = tabuleiro[l2][c2]
+
+    dl = abs(l2 - l1)
+    dc = abs(c2 - c1)
+
+    # precisa ser igual por causa da estrutura do tabuleiro (composto por quadrados)
+    if dl != dc:
+        return False
+
+    if not caminho_livre(tabuleiro, l1, c1, l2, c2):
+        return False
+
+    return captura_valida(peca, destino)
 
 def movimento_torre(estado, l1, c1, l2, c2):
     tabuleiro = estado["tabuleiro"]
@@ -82,11 +97,40 @@ def movimento_torre(estado, l1, c1, l2, c2):
 
     return captura_valida(peca, destino)
 
-def movimento_rei(estado, l1, c1, l2, c2):
-    pass
-
+# a rainha eh um bispo que tbm se move em linha reta
 def movimento_rainha(estado, l1, c1, l2, c2):
-    pass
+    tabuleiro = estado["tabuleiro"]
+
+    peca = tabuleiro[l1][c1]
+    destino = tabuleiro[l2][c2]
+
+    # checar pelo movimento reto primeiro
+    dl = abs(l2 - l1)
+    dc = abs(c2 - c1)
+    reto_valido = (c1 == c2) or (l1 == l2)
+    diagonal_valida = dl == dc
+
+    if not (reto_valido or diagonal_valida):
+        return False
+
+    if not caminho_livre(tabuleiro, l1, c1, l2, c2):
+        return False
+
+    return captura_valida(peca, destino)
+
+def movimento_rei(estado, l1, c1, l2, c2):
+    tabuleiro = estado["tabuleiro"]
+
+    peca = tabuleiro[l1][c1]
+    destino = tabuleiro[l2][c2]
+
+    dl = abs(l2 - l1)
+    dc = abs(c2 - c1)
+
+    if dl > 1 or dc > 1:
+        return False
+
+    return captura_valida(peca, destino)
 
 def fazer_movimento(estado, l1, c1, l2, c2):
     tabul = estado["tabuleiro"]
@@ -98,10 +142,13 @@ def fazer_movimento(estado, l1, c1, l2, c2):
         if c1 != c2 and tabul[l2][c2] == ".":
             tabul[l1][c2] = "."
 
+    # Essa ordem eh necessaria
+    # Se fosse ao contrario, a peca viraria um ponto antes do 
+    # de poder ser mudada de lugar 
     tabul[l2][c2] = peca 
     tabul[l1][c1] = "."
 
-    # promocao do peao (mecanica basicassa)
+    # promocao do peao
     if peca == "P" and l2 == 0:
         tabul[l2][c2] = "Q"
 
