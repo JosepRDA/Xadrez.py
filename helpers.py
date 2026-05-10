@@ -1,3 +1,5 @@
+import copy
+
 def captura_valida(peca, destino):
     # casa vazia
     if destino == ".":
@@ -35,3 +37,5 @@ def caminho_livre(tabuleiro, l1, c1, l2, c2):
 
 def limpar_tela():
     print("\033[H\033[J", end="")
+
+
