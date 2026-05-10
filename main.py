@@ -1,6 +1,6 @@
 from tabuleiro import *
 from jogada import *
-
+from helpers import limpar_tela
 # minusculo: preto; maiusculo: branco; .: vazio
 tabul = [
     ["r","n","b","q","k","b","n","r"],
@@ -17,7 +17,7 @@ estado = {
     "tabuleiro": tabul,
     "turno": "branco",
     "ultimo_movimento": None, # necessario para implementar en passant, roque, etc.
-    "en_passant_alvo": None,
+    "en_passant_alvo": None, # o ultimo peao a dar dois passos
     "pontuacao_branco": 0,
     "pontuacao_preto": 0,
 }
@@ -40,7 +40,6 @@ while True:
         res = input("\n\nDeseja finalizar o jogo?[S/N] ")
         if res == "S" or res == "s":
             print("Finalizando jogo.")
-            input("Pressione enter para fechar...")
             break
         else:
             print("Ok. continuando.")
