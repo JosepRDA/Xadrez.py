@@ -127,6 +127,29 @@ def movimento_rei(estado, l1, c1, l2, c2):
     dl = abs(l2 - l1)
     dc = abs(c2 - c1)
 
+    # tentativa de roque
+    if dl == 0 and dc == 2:
+        # branco
+        if peca == "K":
+            # roque pequeno
+            if c2 == 6 and estado["roque"]["K"]:
+                return caminho_livre(tabuleiro, l1, c1, l2, c2)
+
+            # roque grande
+            if c2 == 2 and estado["roque"]["Q"]:
+                return caminho_livre(tabuleiro, l1, c1, l2, c2)
+
+        # preto
+        if peca == "k":
+            # pequeno
+            if c2 == 6 and estado["roque"]["k"]:
+                return caminho_livre(tabuleiro, l1, c1, l2, c2)
+
+            # grande
+            if c2 == 2 and estado["roque"]["q"]:
+                return caminho_livre(tabuleiro, l1, c1, l2, c2)
+
+    # movimento normal do rei
     if dl > 1 or dc > 1:
         return False
 
@@ -141,6 +164,23 @@ def fazer_movimento(estado, l1, c1, l2, c2):
     if peca.lower() == "p":
         if c1 != c2 and tabul[l2][c2] == ".":
             tabul[l1][c2] = "."
+
+    # roque
+    if peca.lower() == "k" and abs(c2 - c1) == 2:
+
+        # roque pequeno
+        if c2 == 6:
+            torre = tabul[l1][7]
+
+            tabul[l1][5] = torre
+            tabul[l1][7] = "."
+
+        # roque grande
+        elif c2 == 2:
+            torre = tabul[l1][0]
+
+            tabul[l1][3] = torre
+            tabul[l1][0] = "."
 
     # Essa ordem eh necessaria
     # Se fosse ao contrario, a peca viraria um ponto antes do 
@@ -166,5 +206,69 @@ def fazer_movimento(estado, l1, c1, l2, c2):
     # peao moveu 2 casas?
     if peca.lower() == "p" and abs(l2 - l1) == 2:
         estado["en_passant_alvo"] = (l1 + direcao, c1)
-    
-    estado["turno"] = "preto" if estado["turno"] == "branco" else "branco"
+
+    # rei branco
+    if peca == "K":
+        estado["roque"]["K"] = False
+        estado["roque"]["Q"] = False
+
+    # rei preto
+    if peca == "k":
+        estado["roque"]["k"] = False
+        estado["roque"]["q"] = False
+
+    # torre branca esquerda
+    if peca == "R" and (l1, c1) == (7, 0):
+        estado["roque"]["Q"] = False
+
+    # torre branca direita
+    if peca == "R" and (l1, c1) == (7, 7):
+        estado["roque"]["K"] = False
+
+    # torre preta esquerda
+    if peca == "r" and (l1, c1) == (0, 0):
+        estado["roque"]["q"] = False
+
+    # torre preta direita
+    if peca == "r" and (l1, c1) == (0, 7):
+        estado["roque"]["k"] = False
+
+    preparar_roque(estado, l1, c1)
+
+    # troca turno
+    estado["turno"] = (
+        "preto"
+        if estado["turno"] == "branco"
+        else "branco"
+    )
+
+# escrevi essa funcao separada pra que n ficasse com muito boilerplate no fazer_movimento
+def preparar_roque(estado, l1, c1):
+    tabul = estado["tabuleiro"]
+    peca = tabul[l1][c1]
+     # rei branco
+    if peca == "K":
+        estado["roque"]["K"] = False
+        estado["roque"]["Q"] = False
+
+    # rei preto
+    if peca == "k":
+        estado["roque"]["k"] = False
+        estado["roque"]["q"] = False
+
+    # torre branca esquerda
+    if peca == "R" and (l1, c1) == (7, 0):
+        estado["roque"]["Q"] = False
+
+    # torre branca direita
+    if peca == "R" and (l1, c1) == (7, 7):
+        estado["roque"]["K"] = False
+
+    # torre preta esquerda
+    if peca == "r" and (l1, c1) == (0, 0):
+        estado["roque"]["q"] = False
+
+    # torre preta direita
+    if peca == "r" and (l1, c1) == (0, 7):
+        estado["roque"]["k"] = False
+
