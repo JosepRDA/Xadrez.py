@@ -24,13 +24,17 @@ def eh_movimento_valido(estado, l1, c1, l2, c2):
             return movimento_cavalo(estado, l1, c1, l2, c2)
         case "r":
             return movimento_torre(estado, l1, c1, l2, c2)
+        case "b":
+            return movimento_bispo(estado, l1, c1, l2, c2)
+        case "q":
+            return movimento_rainha(estado, l1, c1, l2, c2)
+        case "k":
+            return movimento_rei(estado, l1, c1, l2, c2)
         case _:
             print("Movimento ainda nao implementado")
             return False
 
-
     return True
-
 
 def print_tabuleiro(estado: dict):
     tabuleiro = estado["tabuleiro"]
@@ -38,16 +42,16 @@ def print_tabuleiro(estado: dict):
 
     RESET = "\033[0m"
 
-    # cores das peças
+    # cores das pecas
     BRANCO = "\033[97m"
     PRETO = "\033[30m"
 
     # fundos
     BG_CLARO = "\033[48;5;250m"
     BG_ESCURO = "\033[48;5;240m"
-    BG_DESTAQUE = "\033[48;5;220m"  # highlight (amarelo suave)
+    BG_DESTAQUE = "\033[48;5;220m"  # destaque da jogadas em amarelo
 
-    # peças unicode
+    # pecas unicode
     mapa = {
         "P": "♙", "p": "♟",
         "R": "♖", "r": "♜",
