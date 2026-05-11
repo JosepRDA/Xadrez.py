@@ -1,6 +1,9 @@
 from tabuleiro import *
 from jogada import *
 from helpers import limpar_tela
+from xeque import *
+from validacao import *
+
 # minusculo: preto; maiusculo: branco; .: vazio
 tabul = [
     ["r","n","b","q","k","b","n","r"],
@@ -13,6 +16,7 @@ tabul = [
     ["R","N","B","Q","K","B","N","R"],
 ]
 
+# uma variavel que guarda tudo do codigo
 estado = {
     "tabuleiro": tabul,
     "turno": "branco",
@@ -39,6 +43,17 @@ while True:
         l1, c1, l2, c2 = ler_jogada(jogada)
         if eh_movimento_valido(estado, l1, c1, l2, c2):
             fazer_movimento(estado, l1, c1, l2, c2)
+
+            turno = estado["turno"]
+            if xeque_mate(estado, turno):
+                print_tabuleiro(estado)
+                print(f"Xeque-mate! {turno} perdeu.")
+                break
+
+            if afogamento(estado, turno):
+                print_tabuleiro(estado)
+                print("Afogamento/Empate!")
+                break
         else:
             print("Movimento invalido, tente novamente")
             input("Pressione enter para continuar...")
