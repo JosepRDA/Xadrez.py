@@ -1,50 +1,6 @@
 from jogada import *
 from helpers import *
 from movimentos import *
-from xeque import movimento_deixa_rei_em_xeque
-
-def eh_movimento_valido(estado, l1, c1, l2, c2):
-    tabuleiro = estado["tabuleiro"]
-    turno = estado["turno"]
-
-    peca = tabuleiro[l1][c1]
-
-    if peca == ".":
-        return False
-
-    if turno == "branco" and not peca.isupper():
-        return False
-
-    if turno == "preto" and not peca.islower():
-        return False
-
-    # dispatcher
-    tipo = peca.lower()
-    valido = False
-    match tipo:
-        case "p":
-            valido = movimento_peao(estado, l1, c1, l2, c2)
-        case "n":
-            valido = movimento_cavalo(estado, l1, c1, l2, c2)
-        case "r":
-            valido = movimento_torre(estado, l1, c1, l2, c2)
-        case "b":
-            valido = movimento_bispo(estado, l1, c1, l2, c2)
-        case "q":
-            valido = movimento_rainha(estado, l1, c1, l2, c2)
-        case "k":
-            valido = movimento_rei(estado, l1, c1, l2, c2)
-        case _:
-            print("Movimento ainda nao implementado")
-            return False
-
-    if not valido:
-        return False
-
-    if movimento_deixa_rei_em_xeque(estado, l1, c1, l2, c2):
-        return False
-
-    return True
 
 def print_tabuleiro(estado: dict):
     tabuleiro = estado["tabuleiro"]

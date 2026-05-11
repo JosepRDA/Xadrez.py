@@ -1,5 +1,6 @@
 import copy
 from movimentos import * 
+from helpers import *
 
 def encontrar_rei(tabuleiro, cor):
     alvo = "K" if cor == "branco" else "k"
@@ -15,11 +16,8 @@ def ataque_valido(estado, l1, c1, l2, c2):
     tabuleiro = estado["tabuleiro"]
 
     peca = tabuleiro[l1][c1]
-
     tipo = peca.lower()
-
     match tipo:
-
         case "p":
             direcao = -1 if peca.isupper() else 1
 
@@ -30,16 +28,12 @@ def ataque_valido(estado, l1, c1, l2, c2):
 
         case "n":
             return movimento_cavalo(estado, l1, c1, l2, c2)
-
         case "b":
             return movimento_bispo(estado, l1, c1, l2, c2)
-
         case "r":
             return movimento_torre(estado, l1, c1, l2, c2)
-
         case "q":
             return movimento_rainha(estado, l1, c1, l2, c2)
-
         case "k":
             return movimento_rei(estado, l1, c1, l2, c2)
 
@@ -90,5 +84,6 @@ def movimento_deixa_rei_em_xeque(estado, l1, c1, l2, c2):
     cor = "branco" if peca.isupper() else "preto"
 
     return rei_em_xeque(copia, cor)
+
 
 
