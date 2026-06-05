@@ -143,3 +143,4 @@ def movimento_rei(estado, l1, c1, l2, c2):
 
     return captura_valida(peca, destino)
 
+
