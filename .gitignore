@@ -2,3 +2,7 @@ __pycache__/*.*
 *.spec
 build/
 dist/
+*.aux
+*.log
+*.out
+*.toc

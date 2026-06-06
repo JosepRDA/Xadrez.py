@@ -1,2 +1,7 @@
 # xadrez.py
 Um app simples de xadrez no terminal escrito puramente em python 3.
+
+## Features
+1. Sem deps externas (python completamente puro)
+2. 100% no terminal, sem nenhuma biblioteca grafica
+3. Simples
