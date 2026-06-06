@@ -1,0 +1,340 @@
+
+\documentclass[a4paper,12pt]{article}
+
+% Pacotes
+\usepackage[utf8]{inputenc}
+\usepackage[brazilian]{babel}
+\usepackage{geometry}
+\usepackage{titlesec}
+\usepackage{setspace}
+\usepackage{hyperref}
+\usepackage{listings}
+\usepackage{xcolor}
+
+% estilo de código python
+\lstdefinestyle{pythonstyle}{
+    language=Python,
+    basicstyle=\ttfamily\small,
+    keywordstyle=\color{blue},
+    commentstyle=\color{green!50!black},
+    stringstyle=\color{red},
+    showstringspaces=false,
+    breaklines=true,
+    frame=single
+}
+
+% Margens
+\geometry{
+    a4paper,
+    left=3cm,
+    right=2.5cm,
+    top=3cm,
+    bottom=2.5cm
+}
+
+% Espaçamento
+\onehalfspacing
+
+% Informações do documento
+\title{
+    \Huge \textbf{Xadrez em Python}
+}
+\author{
+    Jose Paulo\\
+    Matheus Benevides \\
+    Davyson William \\
+    Sara Leticia \\
+    Gabriel Barbosa \\
+    Luis
+}
+\date{\today}
+
+\begin{document}
+
+% =========================
+% CAPA
+% =========================
+
+\begin{titlepage}
+    \centering
+
+    \vspace*{4cm}
+
+    {\Huge \textbf{Xadrez em Python} \par}
+
+    \vspace{3cm}
+
+    {\Large
+    Jose Paulo\\
+    Matheus Benevides \\
+    Davyson William \\
+    Sara Leticia \\
+    Gabriel Barbosa \\
+    Luis
+    \par}
+
+    \vfill
+
+    {\large
+    Trabalho desenvolvido para a disciplina de Programação de computadores \\
+    Instituição Cruzeiro do Sul - Unipê
+    \par}
+
+    \vspace{1cm}
+
+    {\large \today \par}
+
+\end{titlepage}
+
+% =========================
+% SUMÁRIO
+% =========================
+
+\tableofcontents
+\newpage
+
+% =========================
+% INTRODUÇÃO
+% =========================
+
+\section{Introdução}
+
+Este documento descreve a estrutura do projeto \textbf{Xadrez em Python}, detalhando os módulos implementados pela equipe, suas funcionalidades e a contribuição de cada integrante no desenvolvimento do sistema.
+
+% =========================
+% MÓDULO HELPERS
+% =========================
+
+\section{Módulo: helpers.py}
+
+\subsection{Utilidade no Projeto}
+
+Guarda algumas utilidades gerais para o projeto.
+
+\subsection{Funções}
+
+\begin{itemize}
+	\item captura\_valida()
+    \item caminho\_livre()
+    \item limpar\_tela()
+\end{itemize}
+
+\subsection{Explicação}
+A função \textbf{captura\_valida()}, como o nome sugere, é responsável por verificar se uma captura no tabuleiro é permitida. Para isso, ela utiliza condicionais \texttt{if} para validar diferentes situações possíveis durante a partida.
+
+Primeiramente, a função verifica se a casa de destino está vazia, permitindo o movimento normalmente. Em seguida, ela checa se uma peça branca está tentando capturar uma peça preta ou se uma peça preta está tentando capturar uma peça branca. Caso a peça tente capturar outra peça da mesma cor, a jogada é considerada inválida.
+
+O código da função é apresentado abaixo. Onde a linhas que conferem se o espaço está vazio são: 
+\begin{lstlisting}[style=pythonstyle]
+    # casa vazia
+    if destino == ".":
+        return True
+\end{lstlisting}
+
+E as responsáveis por saber se a peça de pode ou não capturar a outra são:
+\begin{lstlisting}[style=pythonstyle]
+    # branco captura preto
+    if peca.isupper() and destino.islower():
+        return True
+
+    # preto captura branco
+    if peca.islower() and destino.isupper():
+        return True
+\end{lstlisting}
+
+Já a função \textbf{caminho\_livre()} performa matemática simples para verificar se há alguma peça bloquando o trajeto entre duas posições do tabuleiro. Ela é utilizada  para validar movimentos de peças que percorrem longas distâncias, como bispo, rainha, torre, etc.
+Primeiramente, a função calcula a diferença entre as linhas e colunas da posição inicial e final. Em seguida, determina a direção do movimento através das variáveis passo\_l e passo\_c, que indicam se a verificação deve avançar para cima, baixo, esquerda, direita ou diagonalmente. No código fica assim:
+\begin{lstlisting}[style=pythonstyle]
+    dl = l2 - l1
+    dc = c2 - c1
+
+    passo_l = 0 if dl == 0 else dl // abs(dl)
+    passo_c = 0 if dc == 0 else dc // abs(dc)
+\end{lstlisting}
+
+Depois disso, a função percorre cada casa intermediária entre a origem e o destino utilizando um laço while. Caso encontre qualquer posição ocupada (diferente de "."), retorna False, indicando que o caminho está bloqueado.
+
+Se nenhuma peça for encontrada durante o percurso, a função retorna True, indicando que o caminho está livre para o movimento.
+\begin{lstlisting}[style=pythonstyle]
+    while (atual_l, atual_c) != (l2, c2):
+        if tabuleiro[atual_l][atual_c] != ".":
+            return False
+
+        atual_l += passo_l
+        atual_c += passo_c
+
+    return True
+\end{lstlisting}
+
+Para finalizar, a função mais simples de todas  \textbf{limpar\_tela()} usa um código ansi para limpar os dados do terminal de uma maneira muito rápida, permitinho que os usuários nem percebam quando uma jogada foi feita, pois a renderização ocorre em um piscar de olhos.
+
+% Já as variáveis atual\_l e atual\_c
+% =========================
+% MÓDULO JOGADA
+% =========================
+
+\section{Módulo: jogada.py}
+
+\subsection{Utilidade no Projeto}
+
+O módulo \bold{jogada.py} exerce o papel de guardar as funções responsáveis pelos algoritmos das jogadas.
+
+\subsection{Funções}
+
+\begin{itemize}
+    \item ler\_jogada()
+    \item fazer\_movimento()
+    \item preparar\_roque()
+
+\end{itemize}
+
+\subsection{Explicação}
+
+
+% =========================
+% MÓDULO MAIN
+% =========================
+
+\section{Módulo: main.py}
+
+\subsection{Utilidade no Projeto}
+
+Descreva aqui o papel principal do arquivo main.py.
+
+\subsection{Funções}
+
+\begin{itemize}
+    \item função\_principal()
+\end{itemize}
+
+\subsection{Explicação}
+
+Explique como o fluxo principal do programa funciona.
+
+% =========================
+% MÓDULO MOVIMENTOS
+% =========================
+
+\section{Módulo: movimentos.py}
+
+\subsection{Utilidade no Projeto}
+
+Explique a finalidade do módulo movimentos.py.
+
+\subsection{Funções}
+
+\begin{itemize}
+    \item movimento\_peao()
+    \item movimento\_torre()
+    \item movimento\_bispo()
+    \item movimento\_cavalo()
+    \item movimento\_rainha()
+    \item movimento\_rei()
+\end{itemize}
+
+\subsection{Explicação}
+
+Explique como as regras de movimentação foram implementadas.
+
+% =========================
+% MÓDULO TABULEIRO
+% =========================
+
+\section{Módulo: tabuleiro.py}
+
+\subsection{Utilidade no Projeto}
+
+Explique a importância do módulo tabuleiro.py.
+
+\subsection{Funções}
+
+\begin{itemize}
+    \item criar\_tabuleiro()
+    \item mostrar\_tabuleiro()
+\end{itemize}
+
+\subsection{Explicação}
+
+Descreva como o tabuleiro é representado e atualizado.
+
+% =========================
+% MÓDULO VALIDACAO
+% =========================
+
+\section{Módulo: validacao.py}
+
+\subsection{Utilidade no Projeto}
+
+Descreva a função do módulo validacao.py.
+
+\subsection{Funções}
+
+\begin{itemize}
+    \item validar\_movimento()
+    \item validar\_entrada()
+\end{itemize}
+
+\subsection{Explicação}
+
+Explique como o sistema verifica jogadas válidas e entradas do usuário.
+
+% =========================
+% MÓDULO XEQUE
+% =========================
+
+\section{Módulo: xeque.py}
+
+\subsection{Utilidade no Projeto}
+
+Explique a finalidade do módulo xeque.py.
+
+\subsection{Funções}
+
+\begin{itemize}
+    \item verificar\_xeque()
+    \item verificar\_xeque\_mate()
+\end{itemize}
+
+\subsection{Explicação}
+
+Explique como o sistema detecta situações de xeque e xeque-mate.
+
+% =========================
+% CONTRIBUIÇÃO DA EQUIPE
+% =========================
+
+\section{Contribuição da Equipe}
+
+\subsection{Nome Integrante 1}
+
+Descreva aqui a contribuição deste integrante no projeto.
+
+\subsection{Nome Integrante 2}
+
+Descreva aqui a contribuição deste integrante no projeto.
+
+\subsection{Nome Integrante 3}
+
+Descreva aqui a contribuição deste integrante no projeto.
+
+\subsection{Nome Integrante 4}
+
+Descreva aqui a contribuição deste integrante no projeto.
+
+\subsection{Nome Integrante 5}
+
+Descreva aqui a contribuição deste integrante no projeto.
+
+\subsection{Nome Integrante 6}
+
+Descreva aqui a contribuição deste integrante no projeto.
+
+% =========================
+% CONCLUSÃO
+% =========================
+
+\section{Conclusão}
+
+Apresente aqui uma conclusão sobre o desenvolvimento do projeto, os desafios encontrados e os conhecimentos adquiridos pela equipe.
+
+\end{document}

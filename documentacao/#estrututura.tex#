@@ -1,0 +1,20 @@
+;:q\DOCUMENTCLASS[A4PAPERU,12pt]{article}
+% \runningtitle{Short Title for Headers} 
+
+\title{Xadrez em Python}
+\author{
+  Jose Paulo\and
+  Matheus Benevides\and
+  Luis\and
+  Sara Leticia\and
+  Gabriel Barbosa\and
+  Davyson William\and
+}
+\date{\today}
+
+% \affil[1]{Universidade Cruzeiro do Sul, Joao Pessoa}
+
+\newpage
+\begin{document}
+\maketitle
+\end{document}
