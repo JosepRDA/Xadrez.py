@@ -8,4 +8,4 @@ Um app simples de xadrez no terminal escrito puramente em python 3.
 
 ## Aviso
 A documentação foi movida para um repositório separado.
-Link: [Xadrez-docs][https://github.com/JosepRDA/Xadrez-docs]
+Link: [Xadrez-docs](https://github.com/JosepRDA/Xadrez-docs)
