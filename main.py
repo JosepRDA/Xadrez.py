@@ -68,7 +68,6 @@ while True:
         print("Essa posicao nao existe")
         input("Pressione enter para continuar...")
         continue
-    # TODO: Melhorar essa porra aqui, o tratamento de excecao ta uma bosta fedida
     except IndexError:
         print("Posicao invalida")
         input("Pressione enter para continuar...")
